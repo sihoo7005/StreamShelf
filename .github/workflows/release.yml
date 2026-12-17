@@ -1,0 +1,41 @@
+name: Attach verified APK to draft release
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful APK workflow run ID
+        required: true
+      tag:
+        description: Draft release tag
+        required: true
+      sha256:
+        description: APK SHA-256 from the verification step
+        required: true
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  attach:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ inputs.run_id }}
+      TAG: ${{ inputs.tag }}
+      SHA256: ${{ inputs.sha256 }}
+    steps:
+      - name: Check source commit and upload to draft
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && "$RUN_ID" =~ ^[0-9]+$ && "$SHA256" =~ ^[a-f0-9]{64}$ ]]
+          commit=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID" --jq 'select(.path == ".github/workflows/apk.yml" and .conclusion == "success" and .head_branch == "main") | .head_sha')
+          [[ -n "$commit" && "$commit" == "$(gh release view "$TAG" --json isDraft,targetCommitish -q 'select(.isDraft) | .targetCommitish')" ]]
+          gh run download "$RUN_ID" -n StreamShelf-arm64-debug
+          echo "$SHA256  app-debug.apk" | sha256sum -c -
+          apk="StreamShelf-${TAG#v}-arm64-debug.apk"
+          mv app-debug.apk "$apk"
+          gh release upload "$TAG" "$apk"
