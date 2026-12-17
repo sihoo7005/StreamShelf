@@ -1,0 +1,41 @@
+name: Build StreamShelf APK
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Prepare Android SDK and NDK
+        run: sdkmanager "platforms;android-36" "build-tools;35.0.0" "ndk;28.2.13676358"
+      - name: Build ARM64 debug APK
+        run: gradle :app:assembleDebug -PstreamShelfAbi=arm64-v8a --stacktrace
+      - name: Verify APK
+        run: |
+          cd app/build/outputs/apk/debug
+          tools="$ANDROID_HOME/build-tools/35.0.0"
+          "$tools/apksigner" verify --print-certs app-debug.apk
+          "$tools/aapt" dump badging app-debug.apk | grep -E '^(package:|native-code:)'
+          unzip -tq app-debug.apk 'lib/arm64-v8a/libc++_shared.so'
+          stat -c '%s bytes' app-debug.apk
+          sha256sum app-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: StreamShelf-arm64-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
