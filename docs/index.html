@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https: 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>StreamShelf · 파일 저장</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+<header><strong><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#a8f5ce"/><path d="M15 9v17l14-8.5zM10 29h20v3H10z" fill="#12392f"/></svg>StreamShelf</strong><span>WEB</span></header>
+<main>
+<h1>내 기기에 저장</h1>
+<p>변환 없이 원본 화질로 저장해요.</p>
+<section>
+<div id="tabs"><button id="online" aria-pressed="true">링크 입력</button><button id="local" aria-pressed="false">내 파일 합치기</button></div>
+<form id="form">
+<div id="remote">
+<label for="url">파일 주소</label>
+<input type="url" id="url" placeholder="https://…/video.mp4" autocomplete="off" spellcheck="false" required>
+<p>MP4, WebM, 오디오 파일 또는 M3U8 직접 주소</p>
+</div>
+<div id="disk" hidden>
+<label for="files">M3U8 목록과 모든 조각을 함께 선택하세요.</label>
+<input id="files" type="file" multiple>
+<p>파일은 이 기기에서만 처리해요. 파일 이름이 겹치지 않아야 해요.</p>
+</div>
+<div id="options" hidden>
+<label for="quality" id="qLabel">화질</label><select id="quality"></select>
+<p id="info"></p>
+<label for="name">파일 이름</label>
+<div id="filename"><input id="name" maxlength="100" required disabled><span id="ext"></span></div>
+</div>
+<div id="meter" hidden><progress max="1"></progress><p id="stats"></p></div>
+<div role="status" id="status"></div>
+<button id="go">파일 확인</button>
+<button id="cancel" type="button" hidden>중지</button>
+<a id="save" hidden>파일 저장</a>
+<a id="original" hidden target="_blank" rel="noopener noreferrer">원본 열기 ↗</a>
+</form>
+<div class="row"><button id="example">4초 샘플로 체험</button><button id="clear">초기화</button></div>
+</section>
+<details><summary>어떤 링크를 저장할 수 있나요?</summary>
+<p>브라우저에서 읽기를 허용한 HTTPS 파일만 지원해요. 유튜브·치지직·씨미 시청 페이지, 로그인, DRM, 라이브, 오디오 분리형 목록은 지원하지 않아요.</p>
+<p>완료된 HLS 영상은 fMP4 조각이면 MP4로, MPEG-TS 조각이면 TS로 합쳐요. 기기 내 파일은 미디어 목록 하나와 해당 조각을 선택하세요.</p>
+</details>
+<details><summary>저장 위치와 용량 제한</summary><p id="limit"></p><p>입력한 주소는 원본 서버에 직접 요청해요. 중계 서버나 방문 분석 도구는 사용하지 않아요. 화면을 닫으면 진행 중인 작업이 중단돼요.</p></details>
+<footer>저장 권한이 있고 서비스에서 허용한 자료만 이용하세요.</footer>
+</main></html>

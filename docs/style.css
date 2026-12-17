@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#a8f5ce;--edge:#323e42;--muted:#acbabc;font:16px/1.55 system-ui,sans-serif;color:#f3f7f6;background:#101619}
+body{margin:0;background:radial-gradient(ellipse at top,#19312f,transparent 55%);min-height:100vh;padding:0 20px 32px;word-break:keep-all;overflow-wrap:anywhere}
+header,strong,.row,#filename{display:flex;align-items:center;justify-content:space-between}
+header{max-width:960px;margin:auto;padding:26px 0}
+strong{font-size:20px;letter-spacing:-.6px;gap:10px}
+svg{width:35px}
+header span{font:bold 12px monospace;letter-spacing:2px;color:var(--mint);border:1px solid #38584e;border-radius:20px;padding:6px 10px}
+main{max-width:550px;margin:clamp(18px,7vh,82px) auto}
+h1{font-size:clamp(28px,5vw,38px);margin:0;letter-spacing:-1.6px}
+p,footer{color:var(--muted);font-size:14px;margin:9px 0}
+h1+p{font-size:16px;margin:3px 0 26px}
+section{background:#1a2327;border:1px solid var(--edge);padding:clamp(16px,4vw,28px);border-radius:24px;box-shadow:0 14px 44px #0002;margin-bottom:20px}
+button,input,select,#save{font:inherit;border-radius:12px;border:0;width:100%;padding:13px;color:inherit}
+button,#save,summary{cursor:pointer;font-weight:650;text-decoration:none;text-align:center}
+button{background:#354245}
+#tabs{display:flex;background:#101619;padding:4px;border-radius:14px}
+#tabs button,.row button{font-size:14px;padding:11px 4px}
+[aria-pressed=false],.row button{background:transparent;color:var(--muted)}
+label{display:block;margin:22px 0 8px;font-size:14px;font-weight:650}
+input,select,#filename{background:#101619;border:1px solid #405054;min-width:0}
+#filename{border-radius:12px;padding-right:12px;color:var(--muted)}
+#name{border:none;color:white}
+#go,#save{background:var(--mint);color:#103b2a}
+a:not([hidden]){display:block;text-align:center;color:var(--mint)}
+#original{margin:10px}
+#status{margin:18px 0;color:#ffcaad;font-size:14px}
+.row{margin:8px 0 -10px}
+.row button{width:auto;padding:12px 0}
+#example{color:var(--mint)}
+button:disabled{opacity:.55;cursor:wait}
+button:hover:not(:disabled),a:hover{filter:brightness(1.1)}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+progress{accent-color:var(--mint);width:100%;margin-top:20px}
+details{padding:15px 4px;border-bottom:1px solid var(--edge)}
+summary{font-size:15px;text-align:left;color:#d2dedd}
+footer{font-size:12px;margin:24px 0}
+@media(max-width:440px){body{padding-inline:14px}header{padding:18px 4px}main{margin-top:24px}section{border-radius:18px}}
