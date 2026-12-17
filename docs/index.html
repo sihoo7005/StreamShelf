@@ -15,9 +15,24 @@
 <div id="tabs"><button id="online" aria-pressed="true">링크 입력</button><button id="local" aria-pressed="false">내 파일 합치기</button></div>
 <form id="form">
 <div id="remote">
-<label for="url">파일 주소</label>
-<input type="url" id="url" placeholder="https://…/video.mp4" autocomplete="off" spellcheck="false" required>
-<p>MP4, WebM, 오디오 파일 또는 M3U8 직접 주소</p>
+<label for="url">영상 또는 파일 주소</label>
+<input type="url" id="url" placeholder="영상 링크를 붙여넣으세요" autocomplete="off" spellcheck="false" required>
+<p>유튜브 · 치지직 · 씨미 · 미디어 파일 · M3U8</p>
+</div>
+<div id="page" hidden>
+<p id="site"></p>
+<button id="share" type="button">앱으로 공유</button>
+<a id="pc" target="_blank" rel="noreferrer">PC에서 저장 ↗</a>
+<p id="guide"></p>
+<details id="setup"><summary>PC 연결 방법</summary>
+<p>처음 한 번 Python 3.10 이상, yt-dlp, FFmpeg를 설치하세요. 유튜브는 Deno도 필요할 수 있어요.</p>
+<p>터미널에서 아래 명령으로 yt-dlp를 설치하세요. Windows에서는 python3 대신 py를 사용하세요.</p>
+<code>python3 -m pip install -U "yt-dlp[default]"</code>
+<a href="streamshelf.py" download>PC 연결 파일 받기 (.py)</a>
+<p>파일을 받은 폴더에서 아래 명령을 실행하세요. 실행 중인 터미널은 열어 두세요.</p>
+<code>python3 streamshelf.py</code>
+<p>PC에서 저장을 누른 뒤 새 탭에서 주소를 확인하세요. 파일은 사용자 폴더의 Downloads/StreamShelf에 저장돼요. 종료하려면 터미널에서 Ctrl+C를 누르세요.</p>
+</details>
 </div>
 <div id="disk" hidden>
 <label for="files">M3U8 목록과 모든 조각을 함께 선택하세요.</label>
@@ -40,8 +55,8 @@
 <div class="row"><button id="example">4초 샘플로 체험</button><button id="clear">초기화</button></div>
 </section>
 <details><summary>어떤 링크를 저장할 수 있나요?</summary>
-<p>브라우저에서 읽기를 허용한 HTTPS 파일만 지원해요. 유튜브·치지직·씨미 시청 페이지, 로그인, DRM, 라이브, 오디오 분리형 목록은 지원하지 않아요.</p>
-<p>완료된 HLS 영상은 fMP4 조각이면 MP4로, MPEG-TS 조각이면 TS로 합쳐요. 기기 내 파일은 미디어 목록 하나와 해당 조각을 선택하세요.</p>
+<p>유튜브 영상·쇼츠, 치지직 VOD, 씨미 VOD·클립은 Android 앱 또는 PC 연결 파일을 사용해요. iPhone에서는 직접 파일과 M3U8만 지원해요. 로그인·DRM·진행 중인 방송은 지원하지 않아요.</p>
+<p>브라우저에서 읽기를 허용한 HTTPS 미디어 주소는 바로 처리해요. 완료된 HLS 영상은 fMP4 조각이면 MP4로, MPEG-TS 조각이면 TS로 합쳐요. 기기 내 파일은 미디어 목록 하나와 해당 조각을 선택하세요.</p>
 </details>
 <details><summary>저장 위치와 용량 제한</summary><p id="limit"></p><p>입력한 주소는 원본 서버에 직접 요청해요. 중계 서버나 방문 분석 도구는 사용하지 않아요. 화면을 닫으면 진행 중인 작업이 중단돼요.</p></details>
 <footer>저장 권한이 있고 서비스에서 허용한 자료만 이용하세요.</footer>

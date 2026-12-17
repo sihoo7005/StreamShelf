@@ -1,4 +1,4 @@
-import {address, parse, localSource, request, transfer} from './engine.js'
+import {videoPage, address, parse, localSource, request, transfer} from './engine.js'
 
 const $ = id => document.getElementById(id)
 const direct = !!window.showSaveFilePicker
@@ -13,7 +13,7 @@ $('limit').textContent = direct
 function reset() {
   if (objectURL) URL.revokeObjectURL(objectURL)
   objectURL = plan = variants = localResolve = null
-  for (const id of ['options','save','original','meter']) $(id).hidden = true
+  for (const id of ['options','save','original','meter','page']) $(id).hidden = true
   $('save').removeAttribute('href')
   $('original').removeAttribute('href')
   $('status').textContent = ''
@@ -34,7 +34,44 @@ function mode(local) {
 }
 $('online').onclick = () => mode(false)
 $('local').onclick = () => mode(true)
-$('url').oninput = $('files').onchange = reset
+$('files').onchange = reset
+$('url').oninput = () => {
+  reset()
+  $('pc').removeAttribute('href')
+  let video
+  try { video = videoPage($('url').value.trim()) } catch { return }
+  if (!video) return
+  $('page').hidden = false
+  $('go').hidden = true
+  const android = /Android/i.test(navigator.userAgent)
+  const mobile = android || /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  $('site').textContent = video.site + ' 영상 링크를 확인했어요.'
+  $('pc').hidden = $('setup').hidden = mobile
+  $('share').hidden = !android
+  $('share').textContent = navigator.share ? '앱으로 공유' : '영상 주소 복사'
+  $('guide').textContent = android
+    ? '공유 메뉴에서 StreamShelf를 선택하고 앱에서 다운로드를 시작하세요. 앱이 없다면 아래에서 설치하세요.'
+    : mobile ? '이 기기에서는 직접 파일과 M3U8 주소만 저장할 수 있어요.'
+    : 'PC 연결 파일을 먼저 실행하세요. 새 탭에서 저장을 확인하면 다운로드가 시작돼요.'
+  $('setup').open = false
+  if (android) {
+    $('original').href = 'https://github.com/sihoo7005/StreamShelf/releases/latest'
+    $('original').textContent = 'Android 앱 받기 ↗'
+    $('original').hidden = false
+  }
+  $('pc').href = 'http://127.0.0.1:17843/#' + encodeURIComponent(video.url)
+  $('share').onclick = async () => {
+    try {
+      if (navigator.share) await navigator.share({text:video.url})
+      else {
+        await navigator.clipboard.writeText(video.url)
+        $('status').textContent = 'StreamShelf 앱에 붙여넣으세요.'
+      }
+    }
+    catch (e) { if (e.name !== 'AbortError') $('status').textContent = '주소를 복사해 StreamShelf에 붙여넣으세요.' }
+  }
+}
 $('clear').onclick = () => { $('form').reset(); reset() }
 $('example').onclick = () => {
   mode(false)
@@ -92,6 +129,7 @@ async function inspect(signal) {
     else {
       if (!Object.hasOwn(formats,ext)) throw Error('시청 페이지는 처리할 수 없어요. 확장자가 있는 영상·오디오 파일 또는 M3U8 주소를 입력하세요.')
       p = {ext,parts:[src]}
+      $('original').textContent = '원본 열기 ↗'
       $('original').href = src
       $('original').hidden = false
     }
@@ -180,4 +218,4 @@ $('quality').onchange = () => {
   run(async signal => show(await playlist(variants[$('quality').selectedIndex].uri,signal)))
 }
 $('name').oninput = () => { if (objectURL) $('save').download = ($('name').value.trim() || 'StreamShelf') + '.' + plan.ext }
-$('form').onsubmit = e => { e.preventDefault(); run(plan ? save : inspect) }
+$('form').onsubmit = e => { e.preventDefault(); if ($('page').hidden && !$('go').hidden) run(plan ? save : inspect) }

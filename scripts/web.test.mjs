@@ -32,3 +32,13 @@ test('stop before next write',async()=>{
   await assert.rejects(transfer(files,{write(){count++;c.abort()}},c.signal,()=>{}),{name:'AbortError'})
   assert.equal(count,1)
 })
+test('individual video links only, no tracking or playlist parameters',async()=>{
+  const {videoPage}=await import('../docs/engine.js')
+  const yt='https://www.youtube.com/watch?v=jW5-2hq0dm4'
+  for(const s of ['https://youtu.be/jW5-2hq0dm4?si=abc',yt+'&list=x','https://m.youtube.com/shorts/jW5-2hq0dm4'])
+    assert.equal(videoPage(s).url,yt)
+  assert.equal(videoPage('https://m.chzzk.naver.com/video/123?x').url,'https://chzzk.naver.com/video/123')
+  assert.equal(videoPage('https://ci.me/@user/vods/123?x').url,'https://ci.me/@user/vods/123')
+  for(const link of ['https://youtube.com.example/watch?v=jW5-2hq0dm4','https://ci.me/','https://chzzk.naver.com/live/123','https://example.org/foo.mp4'])
+    assert.equal(videoPage(link),undefined)
+})

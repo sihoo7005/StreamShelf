@@ -36,3 +36,7 @@ details{padding:15px 4px;border-bottom:1px solid var(--edge)}
 summary{font-size:15px;text-align:left;color:#d2dedd}
 footer{font-size:12px;margin:24px 0}
 @media(max-width:440px){body{padding-inline:14px}header{padding:18px 4px}main{margin-top:24px}section{border-radius:18px}}
+#pc,#share{border-radius:12px;background:var(--mint);color:#103b2a;padding:13px;text-align:center;font-weight:650;text-decoration:none}
+#page p{margin:14px 0}
+#setup code{background:#101619;padding:10px;display:block;white-space:pre-wrap;word-break:break-all}
+#setup a{margin:14px 0}

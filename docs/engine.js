@@ -113,3 +113,20 @@ export async function transfer(parts, sink, signal, report) {
   signal.throwIfAborted()
   return bytes
 }
+
+// Only pass individual video IDs to another app. Drop tracking and playlist fields.
+export function videoPage(input) {
+  const u = new URL(address(input))
+  if (u.port || u.protocol !== 'https:') return
+  const host = u.hostname.replace(/^(www|m)\./,'')
+  const path = u.pathname.replace(/\/$/,'')
+  if (host === 'youtube.com' || host === 'youtu.be') {
+    const id = host === 'youtu.be' ? path.slice(1) : path === '/watch' ?
+      u.searchParams.get('v') : path.match(/^\/(?:shorts|live|embed)\/([^/]+)$/)?.[1]
+    if (/^[\w-]{11}$/.test(id || '')) return {site:'유튜브', url:'https://www.youtube.com/watch?v='+id}
+  }
+  if (host === 'chzzk.naver.com' && /^\/video\/\d{1,16}$/.test(path))
+    return {site:'치지직',url:'https://chzzk.naver.com'+path}
+  if (host === 'ci.me' && /^\/(?:@[^/]+\/)?(?:vods|clips)\/\d{1,16}$/.test(path))
+    return {site:'씨미',url:'https://ci.me'+path}
+}
