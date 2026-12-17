@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/background" android:padding="20dp">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="저장한 영상" android:textSize="25sp" android:textStyle="bold"
+        android:textColor="@color/primary_text" android:layout_marginTop="16dp"/>
+    <TextView android:id="@+id/countLabel" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:textColor="@color/secondary_text"
+        android:text="보관함 불러오는 중" android:layout_marginTop="8dp"/>
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:layout_marginTop="20dp">
+        <LinearLayout android:id="@+id/fileContainer" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical"/>
+    </ScrollView>
+    <Button android:id="@+id/closeButton" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="돌아가기" android:textColor="@color/primary_text" android:backgroundTint="#293049"/>
+</LinearLayout>

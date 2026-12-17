@@ -1,0 +1,9 @@
+<resources>
+    <color name="background">#101010</color>
+    <color name="card">#202020</color>
+    <color name="card_stroke">#303030</color>
+    <color name="accent">#F2F2F2</color>
+    <color name="accent_text">#101010</color>
+    <color name="primary_text">#F5F5F5</color>
+    <color name="secondary_text">#AAAAAA</color>
+</resources>

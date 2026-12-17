@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/shellRoot"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/background">
+
+    <FrameLayout android:id="@+id/contentFrame" android:layout_width="match_parent" android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ScrollView android:id="@+id/rootScroll"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:fillViewport="true">
+            <LinearLayout android:orientation="vertical"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:paddingStart="18dp" android:paddingEnd="18dp"
+                android:paddingTop="24dp" android:paddingBottom="20dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="다운로드" android:textSize="29sp" android:textStyle="bold"
+                    android:textColor="@color/primary_text" android:layout_marginBottom="7dp"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="영상을 저장하고 오프라인에서 재생해요"
+                    android:textColor="@color/secondary_text" android:textSize="13sp"
+                    android:layout_marginBottom="22dp"/>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card" android:orientation="vertical"
+                    android:padding="17dp">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="영상 또는 카페 글 링크" android:textColor="@color/primary_text"
+                        android:textStyle="bold" android:textSize="17sp"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="유튜브 · 치지직 · 씨미 · 직접 영상 주소"
+                        android:textSize="12sp" android:textColor="@color/secondary_text"
+                        android:layout_marginTop="7dp"/>
+                    <EditText android:id="@+id/urlInput"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:minHeight="54dp" android:layout_marginTop="17dp"
+                        android:background="@drawable/bg_field" android:padding="13dp"
+                        android:singleLine="true" android:inputType="textUri"
+                        android:textColor="@color/primary_text" android:textColorHint="#87909D"
+                        android:hint="영상 또는 카페 글 주소를 입력하세요" android:textSize="14sp"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="다운로드 원본 화질" android:textColor="@color/secondary_text"
+                        android:textSize="13sp" android:layout_marginTop="17dp"/>
+                    <Spinner android:id="@+id/qualitySpinner"
+                        android:layout_width="match_parent" android:layout_height="48dp"
+                        android:layout_marginTop="5dp"/>
+                    <TextView android:layout_width="match_parent"
+                        android:layout_height="wrap_content" android:text="저장 방식"
+                        android:textColor="@color/secondary_text" android:textSize="13sp"
+                        android:layout_marginTop="14dp"/>
+                    <Spinner android:id="@+id/downloadModeSpinner"
+                        android:layout_width="match_parent" android:layout_height="48dp"
+                        android:layout_marginTop="5dp"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="압축 결과 해상도 (압축 선택 시 적용)" android:textColor="@color/secondary_text"
+                        android:textSize="13sp" android:layout_marginTop="14dp"/>
+                    <Spinner android:id="@+id/outputHeightSpinner"
+                        android:layout_width="match_parent" android:layout_height="48dp"/>
+                    <TextView android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="구간 압축은 다운로드하면서 압축해요. 전체 압축은 다운로드 후 구간별로 압축하고 원본을 정리해요. 기존 보관함 영상을 압축하면 원본을 보관해요. H.264 속도와 크기는 기기와 영상에 따라 달라요."
+                        android:textColor="@color/secondary_text"
+                        android:textSize="12sp" android:layout_marginTop="3dp"/>
+                    <TextView android:id="@+id/videoSizeEstimate"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp" android:padding="8dp"
+                        android:textColor="@color/secondary_text" android:textSize="13sp"
+                        android:visibility="gone" android:text="영상 용량 조회 중..."/>
+                    <CheckBox android:id="@+id/timeRangeCheckbox"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="시간 지정해서 저장"
+                        android:textColor="@color/primary_text" android:textSize="14sp"
+                        android:layout_marginTop="9dp"/>
+                    <Button android:id="@+id/downloadButton"
+                        android:layout_width="match_parent" android:layout_height="52dp"
+                        android:layout_marginTop="11dp" android:text="대기열에 추가"
+                        android:backgroundTint="@color/accent"
+                        android:textColor="@color/accent_text" android:textStyle="bold"/>
+                    <TextView android:id="@+id/downloadTitleLabel"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="영상 제목: 아직 확인되지 않음" android:maxLines="3"
+                        android:ellipsize="end" android:textColor="@color/primary_text"
+                        android:textSize="13sp" android:layout_marginTop="18dp"/>
+                    <ProgressBar android:id="@+id/progressBar"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent" android:layout_height="6dp"
+                        android:layout_marginTop="13dp" android:max="10000"
+                        android:progress="0" android:progressTint="@color/accent"/>
+                    <TextView android:id="@+id/progressPercent"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="0.00%" android:textColor="@color/primary_text"
+                        android:textSize="14sp" android:textStyle="bold"
+                        android:layout_marginTop="7dp"
+                        android:contentDescription="다운로드 진행률"/>
+                    <TextView android:id="@+id/statusLabel"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="다운로드 대기 중" android:textColor="@color/secondary_text"
+                        android:textSize="12sp" android:layout_marginTop="10dp"/>
+                    <TextView android:id="@+id/bufferLabel"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:textColor="@color/secondary_text" android:textSize="12sp"
+                        android:layout_marginTop="10dp" android:visibility="gone"/>
+                    <ProgressBar android:id="@+id/bufferBar"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent" android:layout_height="6dp"
+                        android:layout_marginTop="5dp" android:max="1000"
+                        android:progressTint="@color/accent" android:visibility="gone"
+                        android:contentDescription="임시 버퍼 사용량"/>
+                    <LinearLayout android:id="@+id/bufferSlots"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="vertical" android:visibility="gone"/>
+                    <Button android:id="@+id/stopButton"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="다운로드 중지" android:enabled="false"
+                        android:textColor="@color/primary_text" android:backgroundTint="@color/card_stroke"
+                        android:layout_marginTop="8dp"/>
+                </LinearLayout>
+                <TextView android:id="@+id/queueHeading"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="다운로드 대기열" android:textColor="@color/primary_text"
+                    android:textSize="20sp" android:textStyle="bold" android:layout_marginTop="23dp"/>
+                <LinearLayout android:id="@+id/queueItems"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:layout_marginTop="8dp"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="직접 재생" android:textColor="@color/primary_text"
+                    android:textSize="20sp" android:textStyle="bold" android:layout_marginTop="23dp"/>
+                <Button android:id="@+id/openFileButton" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="휴대전화 영상 파일 열기"
+                    android:textColor="@color/primary_text" android:backgroundTint="@color/card_stroke"
+                    android:layout_marginTop="11dp"/>
+                <Button android:id="@+id/streamButton" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:text="직접 영상 주소 재생 (MP4 / HLS / DASH)"
+                    android:textColor="@color/primary_text" android:backgroundTint="@color/card_stroke"
+                    android:layout_marginTop="8dp"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="저장 권한이 있는 콘텐츠에만 사용하세요. 로그인 또는 DRM 제한을 우회하지 않습니다."
+                    android:textSize="12sp" android:textColor="@color/secondary_text"
+                    android:layout_marginTop="24dp" android:layout_marginBottom="12dp"/>
+            </LinearLayout>
+        </ScrollView>
+
+        <LinearLayout android:id="@+id/libraryPage"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:orientation="vertical" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:paddingStart="18dp" android:paddingEnd="18dp"
+                android:paddingTop="22dp" android:paddingBottom="14dp">
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1"
+                    android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="보관함" android:textColor="@color/primary_text"
+                        android:textSize="29sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/libraryCount"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="저장한 영상" android:textColor="@color/secondary_text"
+                        android:layout_marginTop="5dp" android:textSize="13sp"/>
+                </LinearLayout>
+                <Button android:id="@+id/libraryAddButton"
+                    android:layout_width="48dp" android:layout_height="48dp"
+                    android:layout_marginEnd="6dp" android:padding="0dp"
+                    android:text="+" android:textSize="26sp" android:contentDescription="영상과 오디오 추가"
+                    android:backgroundTint="@color/card_stroke" android:textColor="@color/primary_text"/>
+                <Button android:id="@+id/librarySortButton"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:minWidth="86dp" android:text="최신순"
+                    android:backgroundTint="@color/card_stroke"
+                    android:textColor="@color/primary_text"/>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:paddingStart="14dp" android:paddingEnd="14dp"
+                android:paddingBottom="8dp">
+                <Button android:id="@+id/libraryVideoFilter" android:layout_width="0dp"
+                    android:layout_weight="1" android:layout_height="48dp" android:text="영상"
+                    android:backgroundTint="@color/card_stroke" android:textColor="@color/primary_text"/>
+                <Button android:id="@+id/libraryCafeFilter" android:layout_width="0dp"
+                    android:layout_weight="1" android:layout_height="48dp" android:text="카페 글"
+                    android:backgroundTint="@color/card_stroke" android:textColor="@color/primary_text"/>
+            </LinearLayout>
+            <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+                android:layout_weight="1">
+                <LinearLayout android:id="@+id/libraryItems"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:paddingStart="14dp"
+                    android:paddingEnd="14dp" android:paddingBottom="15dp"/>
+            </ScrollView>
+        </LinearLayout>
+
+        <ScrollView android:id="@+id/settingsPage"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="22dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="설정" android:textSize="29sp" android:textStyle="bold"
+                    android:textColor="@color/primary_text" android:layout_marginBottom="24dp"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="더블탭 건너뛰기" android:textSize="18sp"
+                    android:textStyle="bold" android:textColor="@color/primary_text"
+                    android:layout_marginBottom="8dp"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="영상의 왼쪽을 두 번 탭하면 되감고, 오른쪽을 두 번 탭하면 건너뜁니다."
+                    android:textColor="@color/secondary_text" android:textSize="13sp"
+                    android:layout_marginBottom="6dp"/>
+                <Spinner android:id="@+id/skipSecondsSpinner"
+                    android:layout_width="match_parent" android:layout_height="52dp"
+                    android:layout_marginBottom="24dp"/>
+                <Switch android:id="@+id/autoPipSwitch"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="홈에서 자동 PiP" android:textSize="18sp"
+                    android:textStyle="bold" android:textColor="@color/primary_text"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="재생 화면에서 영상 재생 중 홈으로 나가면 화면 속 화면으로 전환합니다."
+                    android:textColor="@color/secondary_text" android:textSize="13sp"
+                    android:layout_marginTop="6dp" android:layout_marginBottom="24dp"/>
+                <Switch android:id="@+id/wifiOnlySwitch"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Wi-Fi에서만 다운로드" android:textSize="18sp"
+                    android:textStyle="bold" android:textColor="@color/primary_text"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Wi-Fi가 끊기면 대기하고, 다시 연결되면 재개합니다. 일부 영상은 처음부터 받을 수 있습니다. 이 설정을 켜면 영상 정보 사전 조회와 다운로드 엔진 자동 업데이트는 실행하지 않습니다."
+                    android:textColor="@color/secondary_text" android:textSize="13sp"
+                    android:layout_marginTop="6dp" android:layout_marginBottom="24dp"/>
+                <Switch android:id="@+id/youtubeProbeSwitch"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="유튜브 구간 다운로드 진단" android:textSize="18sp"
+                    android:textStyle="bold" android:textColor="@color/primary_text"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="원본 구간 저장 단계와 소요 시간을 기록합니다. 실패하면 재압축 없이 중단합니다. 마지막 진단만 저장합니다."
+                    android:textColor="@color/secondary_text" android:textSize="13sp"/>
+                <Button android:id="@+id/youtubeReportButton"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="최근 진단 결과 보기" android:layout_marginBottom="20dp"
+                    android:backgroundTint="@color/card_stroke"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="저장공간 정리" android:textSize="18sp" android:textStyle="bold"
+                    android:textColor="@color/primary_text"
+                    android:layout_marginBottom="7dp"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="다운로드 중에는 정리할 수 없습니다. 저장한 영상은 삭제하지 않습니다."
+                    android:textColor="@color/secondary_text" android:textSize="13sp"/>
+                <Button android:id="@+id/clearTempFilesButton"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="임시 파일 정리"
+                    android:layout_marginTop="10dp"
+                    android:backgroundTint="@color/card_stroke"
+                    android:textColor="@color/primary_text"/>
+                <Button android:id="@+id/manageHiddenFilesButton"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="숨겨진 작업 파일 관리" android:layout_marginTop="7dp"
+                    android:backgroundTint="@color/card_stroke" android:textColor="@color/primary_text"/>
+                <Button android:id="@+id/clearResumeFilesButton"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="이어받기 데이터 삭제"
+                    android:layout_marginTop="7dp"
+                    android:backgroundTint="@color/card_stroke"
+                    android:textColor="@color/primary_text"
+                    android:layout_marginBottom="28dp"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="StreamShelf" android:textSize="19sp" android:textStyle="bold"
+                    android:textColor="@color/primary_text"/>
+                <TextView android:id="@+id/appVersionLabel" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="오프라인 영상 보관함" android:textSize="13sp"
+                    android:textColor="@color/secondary_text" android:layout_marginTop="8dp"/>
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="다운로드한 영상은 앱 전용 저장소에 보관됩니다. 앱 삭제 전 필요한 영상을 내보내세요."
+                    android:textColor="@color/secondary_text" android:textSize="14sp"
+                    android:layout_marginTop="28dp"/>
+                <Switch android:id="@+id/cafeWifiSwitch"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="카페 글은 Wi-Fi에서만 저장" android:textColor="@color/primary_text"
+                    android:layout_marginTop="16dp"/>
+                <Switch android:id="@+id/cafeOriginalImagesSwitch"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="카페 사진 원본으로 저장" android:textColor="@color/primary_text"/>
+                <Button android:id="@+id/cafeThreadsButton"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="카페 사진 동시 다운로드 수" android:backgroundTint="@color/card_stroke"
+                    android:textColor="@color/primary_text"/>
+                <Button android:id="@+id/cafeLoginButton"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="네이버 로그인" android:layout_marginTop="16dp"
+                    android:backgroundTint="@color/card_stroke" android:textColor="@color/primary_text"/>
+                <Button android:id="@+id/appSystemSettingsButton"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="시스템 앱 설정 열기" android:layout_marginTop="16dp"
+                    android:backgroundTint="@color/card_stroke" android:textColor="@color/primary_text"/>
+            </LinearLayout>
+        </ScrollView>
+        <FrameLayout android:id="@+id/miniPlayerBar"
+            android:layout_width="200dp" android:layout_height="113dp"
+            android:layout_gravity="bottom|end" android:layout_margin="12dp"
+            android:background="#101010" android:elevation="12dp" android:visibility="gone">
+            <androidx.media3.ui.PlayerView android:id="@+id/miniPlayerView"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:background="#000000" app:use_controller="false"
+                app:surface_type="texture_view" android:contentDescription="소형 플레이어 이동 또는 열기"/>
+            <ImageButton android:id="@+id/miniPlayButton"
+                android:layout_width="44dp" android:layout_height="44dp"
+                android:layout_gravity="top|start" android:padding="10dp"
+                android:background="@android:color/transparent" android:src="@drawable/ic_mini_pause"
+                android:contentDescription="재생 또는 일시정지"
+                android:clickable="true" android:focusable="true"/>
+            <ImageButton android:id="@+id/miniCloseButton"
+                android:layout_width="44dp" android:layout_height="44dp"
+                android:layout_gravity="top|end" android:padding="10dp"
+                android:background="@android:color/transparent" android:src="@drawable/ic_mini_close"
+                android:contentDescription="소형 플레이어 닫기"
+                android:clickable="true" android:focusable="true"/>
+        </FrameLayout>
+        <TextView android:id="@+id/miniEdgeHandle"
+            android:layout_width="36dp" android:layout_height="64dp"
+            android:layout_gravity="end|center_vertical" android:gravity="center"
+            android:background="#DD303030" android:text="‹" android:textSize="26sp"
+            android:textColor="#FFFFFF" android:contentDescription="소형 플레이어 다시 표시"
+            android:clickable="true" android:focusable="true" android:elevation="12dp"
+            android:visibility="gone"/>
+    </FrameLayout>
+
+    <LinearLayout android:id="@+id/bottomTabs"
+        android:layout_width="match_parent" android:layout_height="64dp"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:background="@color/background">
+        <Button android:id="@+id/tabLibrary" android:layout_width="0dp"
+            android:layout_weight="1" android:layout_height="56dp"
+            android:minWidth="0dp" android:padding="0dp" android:text="보관함" android:textSize="13sp"
+            android:textColor="@color/primary_text" android:backgroundTint="@color/card_stroke"/>
+        <Button android:id="@+id/tabDownload" android:layout_width="0dp"
+            android:layout_weight="1" android:layout_height="56dp"
+            android:minWidth="0dp" android:padding="0dp" android:text="다운로드" android:textSize="13sp"
+            android:textColor="@color/primary_text" android:backgroundTint="@color/card_stroke"/>
+        <Button android:id="@+id/tabExplore" android:layout_width="0dp"
+            android:layout_weight="1" android:layout_height="56dp"
+            android:minWidth="0dp" android:padding="0dp" android:text="탐색" android:textSize="13sp"
+            android:textColor="@color/primary_text" android:backgroundTint="@color/card_stroke"/>
+        <Button android:id="@+id/tabSettings" android:layout_width="0dp"
+            android:layout_weight="1" android:layout_height="56dp"
+            android:minWidth="0dp" android:padding="0dp" android:text="설정" android:textSize="13sp"
+            android:textColor="@color/primary_text" android:backgroundTint="@color/card_stroke"/>
+    </LinearLayout>
+</LinearLayout>

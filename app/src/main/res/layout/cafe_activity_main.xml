@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/background">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="10dp" android:paddingBottom="8dp">
+        <Button android:id="@+id/cafe_returnToShelf" android:layout_width="48dp" android:layout_height="44dp"
+            android:text="‹" android:textSize="24sp" android:contentDescription="StreamShelf로 돌아가기"
+            android:minWidth="0dp" android:padding="0dp" android:background="@drawable/cafe_bg_outline" android:visibility="gone"/>
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:text="탐색" android:textSize="22sp" android:textColor="@color/primary_text" android:textStyle="bold"/>
+        <ImageButton android:id="@+id/exploreYoutube" android:layout_width="44dp" android:layout_height="44dp"
+            android:padding="8dp" android:scaleType="fitCenter" android:background="@android:color/transparent"
+            android:src="@drawable/explore_youtube" android:contentDescription="유튜브 열기"/>
+        <ImageButton android:id="@+id/exploreChzzk" android:layout_width="44dp" android:layout_height="44dp"
+            android:padding="8dp" android:scaleType="fitCenter" android:background="@android:color/transparent"
+            android:src="@drawable/explore_chzzk" android:contentDescription="치지직 열기"/>
+        <ImageButton android:id="@+id/exploreCime" android:layout_width="44dp" android:layout_height="44dp"
+            android:padding="8dp" android:scaleType="fitCenter" android:background="@android:color/transparent"
+            android:src="@drawable/explore_cime" android:contentDescription="씨미 열기"/>
+        <ImageButton android:id="@+id/exploreCafe" android:layout_width="44dp" android:layout_height="44dp"
+            android:padding="8dp" android:scaleType="fitCenter" android:background="@android:color/transparent"
+            android:src="@drawable/explore_cafe" android:contentDescription="네이버 카페 열기"/>
+        <Button android:id="@+id/cafe_settingsButton" android:layout_width="wrap_content" android:layout_height="44dp"
+            android:text="설정" android:background="@drawable/cafe_bg_outline" android:textColor="#12655F"
+            android:paddingStart="12dp" android:paddingEnd="12dp" android:layout_marginEnd="8dp" android:visibility="gone" />
+        <Button android:id="@+id/cafe_libraryButton" android:layout_width="wrap_content" android:layout_height="44dp"
+            android:background="@drawable/cafe_bg_outline" android:text="내 저장글" android:textColor="#12655F" android:paddingStart="14dp" android:paddingEnd="14dp" android:visibility="gone" />
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingBottom="8dp" android:visibility="gone">
+        <Button android:id="@+id/cafe_linkModeButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp"
+            android:text="링크로 저장" android:textStyle="bold" android:layout_marginEnd="4dp" />
+        <Button android:id="@+id/cafe_browseModeButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp"
+            android:text="카페 탐색" android:textStyle="bold" android:layout_marginStart="4dp" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/cafe_urlRow" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginStart="12dp" android:layout_marginEnd="12dp" android:padding="8dp"
+        android:orientation="horizontal" android:background="@drawable/cafe_bg_card" android:gravity="center_vertical" android:visibility="gone">
+        <EditText android:id="@+id/cafe_urlInput" android:layout_width="0dp" android:layout_weight="1" android:layout_height="44dp"
+            android:hint="사이트 주소 입력" android:singleLine="true" android:inputType="textUri" android:imeOptions="actionGo"
+            android:textSize="13sp" android:paddingStart="8dp" android:background="@android:color/transparent" />
+        <Button android:id="@+id/cafe_clearUrlButton" android:layout_width="44dp" android:layout_height="44dp"
+            android:minWidth="0dp" android:padding="0dp" android:text="×" android:textSize="22sp"
+            android:textColor="#607570" android:background="@android:color/transparent"
+            android:contentDescription="주소 지우기" />
+        <Button android:id="@+id/exploreGoButton" android:layout_width="wrap_content" android:layout_height="44dp"
+            android:text="열기" android:background="@drawable/cafe_bg_outline"/>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="16dp"
+        android:paddingEnd="16dp" android:gravity="center_vertical" android:orientation="horizontal" android:visibility="gone">
+        <CheckBox android:id="@+id/cafe_wifiOnly" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="와이파이에서만 인터넷 사용" android:textColor="#3B5655" android:textSize="13sp"
+            android:buttonTint="#117E79" android:checked="true" android:visibility="gone" />
+        <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+        <Button android:id="@+id/cafe_backButton" android:layout_width="wrap_content" android:layout_height="38dp"
+            android:text="뒤로" android:paddingStart="8dp" android:paddingEnd="8dp" android:background="@drawable/cafe_bg_outline" />
+    </LinearLayout>
+    <ProgressBar android:id="@+id/cafe_progress" style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent" android:layout_height="3dp" android:max="100"
+        android:progressTint="@color/accent" android:visibility="gone" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <WebView android:id="@+id/cafe_browser" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:background="#FFFFFF" />
+        <TextView android:id="@+id/cafe_linkHelp" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_gravity="center" android:gravity="center" android:padding="24dp" android:textColor="#607570"
+            android:textSize="16sp" android:text="카페 글 링크를 붙여넣고\n오프라인 저장을 누르세요." />
+        <Button android:id="@+id/cafe_openCafeButton" android:layout_width="wrap_content" android:layout_height="52dp"
+            android:layout_gravity="center" android:text="카페 열기" android:textStyle="bold" android:textColor="#FFFFFF"
+            android:background="@drawable/cafe_bg_button" android:paddingStart="28dp" android:paddingEnd="28dp" />
+    </FrameLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:padding="12dp" android:orientation="horizontal" android:gravity="center_vertical" android:background="@color/background">
+        <Button android:id="@+id/cafe_queueButton" android:layout_width="0dp" android:layout_weight="1" android:layout_height="48dp"
+            android:text="대기열" android:textColor="@color/primary_text" android:background="@drawable/bg_card" android:layout_marginEnd="8dp" />
+        <Button android:id="@+id/cafe_saveButton" android:layout_width="wrap_content" android:layout_height="48dp"
+            android:text="오프라인 저장" android:textStyle="bold" android:textColor="@color/accent_text" android:background="@drawable/bg_button"
+            android:paddingStart="16dp" android:paddingEnd="16dp" />
+    </LinearLayout>
+</LinearLayout>
